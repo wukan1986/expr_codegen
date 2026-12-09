@@ -1,7 +1,7 @@
 from functools import reduce
 
-from sympy import Mul, preorder_traversal, symbols, Function, simplify, Add, Basic, Symbol, sympify, FunctionClass
 from loguru import logger
+from sympy import Mul, preorder_traversal, symbols, Function, simplify, Add, Basic, Symbol, sympify, FunctionClass
 
 # 预定义前缀，算子用前缀进行区分更方便。
 # 当然也可以用是否在某容器中进行分类
@@ -134,10 +134,9 @@ def get_current_by_prefix(expr, date, asset, **kwargs):
     """
     if expr.is_Function:
         if hasattr(expr, 'name'):  # Or 没有名字
-            prefix1 = expr.name[2]
-            if prefix1 == '_':
-                prefix2 = expr.name[:2]
-
+            name = expr.name
+            if len(name) >= 3 and name[2] == '_':
+                prefix2 = name[:2]
                 if prefix2 == TS:
                     return TS, asset
                 if prefix2 == CS:
